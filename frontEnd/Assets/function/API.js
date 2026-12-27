@@ -1,6 +1,5 @@
 import { supabase } from "./config.js";
-
-const API_BASE_URL = "https://yourlife-backend.vercel.app/";
+import { apiUrl } from "./apiConfig.js";
 
 export async function getAccessToken() {
     const { data, error } = await supabase.auth.getSession();
@@ -54,7 +53,7 @@ export async function apiRequest(endpoint, options = {}) {
             : JSON.stringify(requestBody);
     }
 
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    const response = await fetch(apiUrl(endpoint), {
         ...fetchOptions,
         headers,
         body: finalBody,
@@ -81,7 +80,7 @@ export async function apiUpload(endpoint, file) {
     const formData = new FormData();
     formData.append("file", file);
 
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    const response = await fetch(apiUrl(endpoint), {
         method: "POST",
         headers: {
             Authorization: `Bearer ${token}`,

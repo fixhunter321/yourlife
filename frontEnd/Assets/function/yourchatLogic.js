@@ -1,6 +1,6 @@
 import { supabase } from "./config.js";
+import { apiUrl } from "./apiConfig.js";
 
-const API_BASE_URL = "https://yourlife-backend.vercel.app/";
 const REQUEST_TIMEOUT_MS = 20000;
 
 const T = {
@@ -325,7 +325,7 @@ async function getReply(history) {
 
   let response;
   try {
-    response = await fetch(`${API_BASE_URL}/chat/message`, {
+    response = await fetch(apiUrl("/chat/message"), {
       method: "POST",
       headers: {
         Accept: "application/json",

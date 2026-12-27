@@ -1,4 +1,4 @@
-const CACHE_NAME = "yourlife-static-v1";
+const CACHE_NAME = "yourlife-static-v2";
 const STATIC_ASSETS = [
     "/frontEnd/index.html",
     "/frontEnd/Assets/styleCSS/index.css",
@@ -37,6 +37,24 @@ self.addEventListener("fetch", event => {
         url.hostname.includes("supabase.co") ||
         url.pathname.startsWith("/api/")
     ) {
+        return;
+    }
+
+    if (request.destination === "script" && url.origin === self.location.origin) {
+        event.respondWith((async () => {
+            try {
+                const response = await fetch(request);
+                if (response.ok) {
+                    const cache = await caches.open(CACHE_NAME);
+                    await cache.put(request, response.clone());
+                }
+                return response;
+            } catch (error) {
+                const cached = await caches.match(request);
+                if (cached) return cached;
+                throw error;
+            }
+        })());
         return;
     }
 
