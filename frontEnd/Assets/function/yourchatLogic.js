@@ -1,6 +1,6 @@
 import { supabase } from "./config.js";
 
-const API_BASE_URL = "https://yourlife-backend-a8x4wgsq6-fixhunter321s-projects.vercel.app/";
+const API_BASE_URL = "https://yourlife-backend.vercel.app/";
 const REQUEST_TIMEOUT_MS = 20000;
 
 const T = {
