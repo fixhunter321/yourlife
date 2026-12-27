@@ -1,7 +1,6 @@
 
 from functools import lru_cache
 from pathlib import Path
-import os
 
 from dotenv import load_dotenv
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -15,7 +14,7 @@ class Settings(BaseSettings):
     supabase_url: str = ""
     supabase_anon_key: str = ""
     supabase_service_role_key: str = ""
-    frontend_origins: str = "https://yourlife-frontend.vercel.app/"
+    frontend_origins: str = "https://yourlife-frontend.vercel.app"
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -31,7 +30,7 @@ class Settings(BaseSettings):
     @property
     def frontend_origin_list(self):
         return [
-            origin.strip()
+            origin.strip().rstrip("/")
             for origin in self.frontend_origins.split(",")
             if origin.strip()
         ]
@@ -39,18 +38,4 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings():
-    gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
-    gemini_model=os.getenv("GEMINI_MODEL", ""),
-    return Settings(
-        supabase_url=os.getenv("SUPABASE_URL", "").rstrip("/"),
-        supabase_anon_key=os.getenv("SUPABASE_ANON_KEY", ""),
-        supabase_service_role_key=os.getenv(
-            "SUPABASE_SERVICE_ROLE_KEY", ""
-        ),
-        frontend_origins=os.getenv(
-            "FRONTEND_ORIGINS",
-            "http://127.0.0.1:5500",
-        ),
-    )
-
-
+    return Settings()
