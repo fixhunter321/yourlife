@@ -31,3 +31,22 @@ Kamu bisa memasang **YourLife** langsung ke layar utama HP tanpa perlu mengunduh
 3. Gulir ke bawah, lalu pilih **Add to Home Screen** (**Tambah ke Layar Utama**).
 4. Pastikan nama aplikasi tertulis **YourLife**, lalu ketuk **Add** (**Tambah**).
 5. Ikon **YourLife** akan muncul di layar utama dan terbuka dalam tampilan layar penuh.
+
+## Deployment
+
+Deploy the `frontEnd` directory as the Vercel project root. Production routes,
+the manifest, and the service worker are relative to that root; do not add a
+`/frontEnd` URL prefix to deployed paths.
+
+Set the backend Vercel environment variable `FRONTEND_ORIGINS` to the exact
+frontend production origin, without a path (for example,
+`https://your-production-domain`). Multiple origins may be comma-separated.
+Keep `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`,
+`GEMINI_API_KEY`, and `GEMINI_MODEL` in the backend deployment environment only.
+Never commit `.env` files.
+
+In Supabase Authentication URL Configuration, set the Site URL to the frontend
+production origin and add the production `/index.html` URL and local Live Server
+URL `http://127.0.0.1:5500/frontEnd/index.html` to the redirect allow list. Keep
+the Supabase `/auth/v1/callback` URL as the authorized redirect URI in Google
+Cloud's OAuth client.

@@ -1,4 +1,5 @@
-import { supabase } from "/frontEnd/Assets/function/config.js";
+import { supabase } from "./config.js";
+import { APP_ROUTES, appUrl } from "./routing.js";
 
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 const MONTH_START_REGEX = /^\d{4}-\d{2}-01$/;
@@ -27,7 +28,7 @@ export async function logout() {
         return;
     }
 
-    window.location.replace("/frontEnd/index.html");
+    window.location.replace(appUrl(APP_ROUTES.login));
 }
 
 document.getElementById("logoutBtn")
@@ -54,7 +55,7 @@ export async function initializeYourCostData() {
         if (error) throw error;
 
         if (!session) {
-            window.location.replace("/frontEnd/index.html");
+            window.location.replace(appUrl(APP_ROUTES.login));
             return false;
         }
 

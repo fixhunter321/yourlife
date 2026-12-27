@@ -6,11 +6,11 @@ body{
 }
 @font-face{
     font-family: 'Roboto';
-    src: url(/frontEnd/Assets/Fonts/Plus_Jakarta_Sans/static/PlusJakartaSans-ExtraBold.ttf);
+    src: url(../Fonts/Plus_Jakarta_Sans/static/PlusJakartaSans-ExtraBold.ttf);
 }
 @font-face{
     font-family: 'plus-jakarta-sans';
-    src: url(/frontEnd/Assets/Fonts/Plus_Jakarta_Sans/static/PlusJakartaSans-Bold.ttf);
+    src: url(../Fonts/Plus_Jakarta_Sans/static/PlusJakartaSans-Bold.ttf);
 }
 .topBox{
     width: 100%;

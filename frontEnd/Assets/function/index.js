@@ -1,13 +1,5 @@
-import { createClient } from
-    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-const SUPABASE_URL = "https://qdiaztsguryxuebuuvno.supabase.co";
-const SUPABASE_KEY = "sb_publishable_W1T4gz7vqxHRC91zfdLyZQ_Ziiy47ZQ";
-
-const supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+import { supabase } from "./config.js";
+import { APP_ROUTES, appUrl } from "./routing.js";
 
 // Elemen HTML
 const loginForm = document.getElementById("loginForm");
@@ -15,8 +7,6 @@ const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 const googleLoginBtn = document.getElementById("googleLoginBtn");
 const message = document.getElementById("loginMessage");
-
-const YOURCOST_PAGE = "/frontEnd/pages/yourrCost.html";
 
 // Cek session yang sudah tersimpan
 const { data, error } = await supabase.auth.getSession();
@@ -26,13 +16,8 @@ if (error) {
 }
 
 if (data.session) {
-    window.location.replace(YOURCOST_PAGE);
+    window.location.replace(appUrl(APP_ROUTES.dashboard));
 }
-// Deteksi perubahan autentikasi
-supabase.auth.onAuthStateChange((event, session) => {
-    console.log("Auth event:", event);
-    console.log("Session tersedia:", !!session);
-});
 
 // LOGIN EMAIL DAN PASSWORD
 loginForm.addEventListener("submit", async (event) => {
@@ -60,7 +45,7 @@ loginForm.addEventListener("submit", async (event) => {
 
         if (data.session) {
             message.textContent = "Login berhasil!";
-            window.location.replace(YOURCOST_PAGE);
+            window.location.replace(appUrl(APP_ROUTES.dashboard));
         }
 
     } catch (error) {
@@ -80,7 +65,7 @@ googleLoginBtn.addEventListener("click", async () => {
     const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-            redirectTo: "http://127.0.0.1:5500/frontEnd/index.html"
+            redirectTo: appUrl(APP_ROUTES.login)
         }
     });
 
@@ -90,8 +75,3 @@ googleLoginBtn.addEventListener("click", async () => {
         googleLoginBtn.disabled = false;
     }
 });
-
-console.log("TOKEN:", data.session?.access_token);
-console.log("Session:", data.session);
-console.log("Access Token:", data.session?.access_token);
-console.log("Error:", error);

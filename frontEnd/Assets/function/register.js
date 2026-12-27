@@ -1,8 +1,9 @@
 import { supabase } from "./config.js";
 import { apiRequest } from "./API.js";
+import { APP_ROUTES, appUrl } from "./routing.js";
 
-const DASHBOARD_PAGE = "/frontEnd/pages/yourrCost.html";
-const GOOGLE_REDIRECT = `${window.location.origin}/frontEnd/index.html`;
+const DASHBOARD_PAGE = appUrl(APP_ROUTES.dashboard);
+const GOOGLE_REDIRECT = appUrl(APP_ROUTES.login);
 
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const MIN_PASSWORD_LENGTH = 8;
