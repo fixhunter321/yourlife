@@ -11,12 +11,12 @@
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
         <meta name="apple-mobile-web-app-title" content="YourLife">
 
-        <link rel="manifest" href="/manifest.webmanifest">
-        <link rel="icon" type="image/png" sizes="192x192" href="/Assets/image/yourlife.jpeg">
-        <link rel="apple-touch-icon" href="/Assets/image/icon-192.png">
-        <link href="/Assets/styleCSS/index.css" rel="stylesheet">
+        <link rel="manifest" href="manifest.webmanifest">
+        <link rel="icon" type="image/jpeg" sizes="192x192" href="Assets/image/yourlife.jpeg">
+        <link rel="apple-touch-icon" href="Assets/image/yourlife512.jpeg">
+        <link href="Assets/styleCSS/index.css" rel="stylesheet">
 
-        <script type="module" src="/Assets/function/index.js"></script>
+        <script type="module" src="Assets/function/index.js"></script>
     </head>
 
     <body>
@@ -56,20 +56,20 @@
         id="googleLoginBtn"
 >
     <img
-        src="../Assets/image/icons8-google-48.png"
+        src="Assets/image/icons8-google-48.png"
         class="googleIMG"
         alt="Google"
     >
     continue with Google
 </button>
-            <a class="createNew" href="../pages/register.html">Create new account</a>
+            <a class="createNew" href="pages/register.html">Create new account</a>
         </div>
     </div>
 
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("/sw.js").catch(err => {
+                navigator.serviceWorker.register("./sw.js").catch(err => {
                     console.error("SW gagal didaftarkan:", err);
                 });
             });

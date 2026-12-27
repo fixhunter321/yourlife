@@ -1,5 +1,6 @@
 import { supabase } from "./config.js";
 import { apiRequest } from "./API.js";
+import { APP_ROUTES, appUrl } from "./routing.js";
 
 const logoutBtn = document.getElementById("logoutBtn");
 const deleteAccountBtn = document.getElementById("deleteAccountBtn");
@@ -17,7 +18,7 @@ logoutBtn.addEventListener("click", async () => {
         return;
     }
 
-    window.location.href = "/frontEnd/index.html";
+    window.location.href = appUrl(APP_ROUTES.login);
 });
 
 // DELETE ACCOUNT
@@ -56,7 +57,7 @@ deleteAccountBtn.addEventListener("click", async () => {
         await supabase.auth.signOut({ scope: "local" });
 
         alert("Akun berhasil dihapus.");
-        window.location.href = "/frontEnd/index.html";
+        window.location.href = appUrl(APP_ROUTES.login);
 
     } catch (error) {
         alert("Gagal menghapus akun: " + error.message);
