@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>YourChat · YourLife</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/frontEnd/Assets/styleCSS/yourchat.css">
+<script src="/frontEnd/Assets/function/yourchatLogic.js" type="module"></script>
+</head>
+<body>
+<a href="yourrCost.html" class="glass-back" aria-label="Kembali">Back</a>
+<div class="app">
+  <aside id="side" class="panel" aria-label="History">
+    <button class="btn primary" type="button" id="new">Percakapan baru</button>
+    <div id="list" role="list"></div>
+  </aside>
+  <main>
+    <header class="panel">
+      <button class="btn" type="button" id="menu" aria-label="Buka riwayat">Menu</button>
+      <h1>YourChat<small>YourLife</small></h1>
+    </header>
+    <section id="log" role="log" aria-label="Conversation"><div class="wrap" id="msgs"></div></section>
+    <div class="composer panel">
+      <textarea id="box" rows="1" enterkeyhint="send" autocomplete="off"></textarea>
+      <button class="btn primary" type="button" id="send"><span class="lbl" id="sendlbl">send</span></button>
+    </div>
+    <p class="note" id="note"></p>
+    <div class="sr" id="status" aria-live="polite"></div>
+  </main>
+</div>
+<div id="scrim"></div>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title></title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="/frontEnd/Assets/styleCSS/yourrcost.css" rel="stylesheet">
+            <script  type="module" src="/frontEnd/Assets/function/yourcostLogic.js"></script>
+            <script  type="module" src="/frontEnd/Assets/function/yourcostUI.js"></script>
+            <script type="module" src="/frontEnd/Assets/function/sisa.js"></script>
+    </head>
+
+    <body>
+    <div class="topBox">
+        <a class="settings" href="/frontEnd/pages/logout.html">Akun</a>
+        <img src="/frontEnd/Assets/image/yourCost.jpg" class="image">
+    </div>
+        <div class="mainbox">
+        <div class="income">
+            <div class="totalnum">Pendapatan /bulan</div>
+            <div class="totalincome">0</div>
+            <a href="/frontEnd/pages/income.html" class="income1">✏️</a>
+        </div>
+
+    <div class="mainbox">
+        <div class="total">
+            <div class="totalnum">Minggu ini</div>
+            <div class="totalNUM">0</div>
+            <a href="/frontEnd/pages/rincian.html" class="totalNUM1">>></a>
+        </div>
+
+        <div class="income">
+            <div class="totalnum">sisa uang</div>
+            <div class="totalincome" id="sisa">0</div>
+        </div>
+
+    </div>
+    <div class="mainbox">
+        <div class="boxCategory">
+            <div class="category">Category</div>
+            <div class="category1" data-category-key="basic_needs">
+                <div class="category2">kebutuhan pokok</div>
+                <div class="category2">0</div>
+            </div>
+                        <div class="category1" data-category-key="care_and_maintenance">
+                <div class="category2">perawatan dan perbaikan</div>
+                <div class="category2">0</div>
+            </div>
+                        <div class="category1" data-category-key="lifestyle">
+                <div class="category2">gaya hidup</div>
+                <div class="category2">0</div>
+            </div>
+            <div class="category1" data-category-key="food_and_drinks">
+                <div class="category2">makanan dan minuman</div>
+                <div class="category2">0</div>
+            </div>
+        </div>
+                    <div class="TXT">Click To Edit Category</div>
+        </div>
+        <button class="addBTN">add category</button>
+    </div>
+    <div class="mainbox">
+        <button class="addTR" onclick="window.location.href='add.html'" style="cursor: pointer;">add  transaction</button>
+    </div>
+
+    </div>
+        <div class="mainbox">
+       <div class="AIbox" onclick="window.location.href='yourchat.html'" style="cursor: pointer;">YourChat Ai</div>
+
+    </div>
+
+    <dialog id="transactionDialog" class="yc-dialog" aria-labelledby="txTitle">
+        <form id="transactionForm" novalidate>
+            <h2 id="txTitle" class="yc-title">Tambah transaksi</h2>
+
+            <label class="yc-field">Foto struk (opsional)
+                <input id="txReceipt" type="file" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <img id="txPreview" class="yc-receipt-preview" alt="Pratinjau foto struk" hidden>
+            <p id="txHint" class="yc-hint" aria-live="polite"></p>
+
+            <label class="yc-field">Kategori
+                <select id="txCategory" required></select>
+            </label>
+            <label class="yc-field">Nominal (Rp)
+                <input id="txAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="25.000">
+            </label>
+            <label class="yc-field">Tanggal
+                <input id="txDate" type="date" required>
+            </label>
+            <label class="yc-field">Keterangan (opsional)
+                <input id="txDescription" type="text" maxlength="200" autocomplete="off">
+            </label>
+
+            <p id="txError" class="yc-error" role="alert"></p>
+
+            <div class="yc-actions">
+                <button type="button" id="txCancel">Batal</button>
+                <button type="submit" id="txSave">Simpan transaksi</button>
+            </div>
+        </form>
+    </dialog>
+    </body>
+</html>

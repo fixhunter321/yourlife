@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#B0E0E6">
+
+    <title>Tambah Transaksi | YourCost</title>
+    <script type="module" src="../Assets/function/addTR.js"></script>
+    <link rel="stylesheet" href="../Assets/styleCSS/add.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main class="add-page">
+
+        <header class="page-header">
+            <a href="./yourrCost.html" class="back-button" aria-label="Kembali">
+                <span>←</span>
+            </a>
+
+            <div class="header-title">
+                <p>YourCost</p>
+                <h1>Tambah Transaksi</h1>
+            </div>
+        </header>
+
+        <section class="transaction-card">
+
+            <!-- FORM MANUAL -->
+            <section id="txManualScreen" class="transaction-screen">
+                <div class="screen-heading">
+                    <h2>Catat pengeluaran</h2>
+                    <p>Masukkan informasi transaksi dan barang yang dibeli.</p>
+                </div>
+
+                <form id="transactionForm" novalidate>
+                    <p id="txCategoryError" class="category-error" role="alert" hidden><span></span>
+                        <button type="button" id="txRetry" class="retry-button">Muat ulang kategori</button></p>
+                    <fieldset id="txFields">
+                    <div class="form-group">
+                        <label for="txTitle">Nama transaksi</label>
+                        <input
+                            type="text"
+                            id="txTitle"
+                            name="title"
+                            placeholder="Contoh: Belanja bulanan"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="txDate">Tanggal transaksi</label>
+                        <input
+                            type="date"
+                            id="txDate"
+                            name="transaction_date"
+                            required
+                        >
+                    </div>
+
+                    <div class="items-heading">
+                        <div>
+                            <h3>Daftar barang</h3>
+                            <p>Tambahkan barang satu per satu.</p>
+                        </div>
+
+                        <span class="item-counter" id="txItemCount">1 barang</span>
+                    </div>
+
+                    <div id="txItems" class="items-list">
+
+                        <article class="item-card" data-item>
+                            <div class="item-card-top">
+                                <span class="item-number">Barang 1</span>
+                                <button
+                                    type="button"
+                                    class="remove-item"
+                                    data-remove-item
+                                    aria-label="Hapus barang"
+                                    disabled
+                                >×</button>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Nama barang</label>
+                                <input
+                                    type="text"
+                                    name="item_name"
+                                    placeholder="Contoh: Beras 5 kg"
+                                    maxlength="150"
+                                    required
+                                >
+                            </div>
+
+                            <div class="item-fields">
+                                <div class="form-group">
+                                    <label>Harga (Rp)</label>
+                                    <input
+                                        type="text"
+                                        name="item_amount"
+                                        autocomplete="off"
+                                        inputmode="numeric"
+                                        placeholder="0"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Kategori</label>
+                                    <select name="category_id" required>
+                                        <option value="">Pilih kategori</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <button type="button" id="txAddItem" class="add-item-button">
+                        <span>+</span> Tambah barang
+                    </button>
+
+                    </fieldset>
+
+                    <div class="total-panel">
+                        <span>Total pengeluaran</span>
+                        <strong id="txTotal">Rp0</strong>
+                    </div>
+
+                    <p class="form-note">
+                        Periksa kembali nama barang, harga, dan kategori sebelum menyimpan.
+                    </p>
+
+                    <div id="txMessage" class="transaction-message" role="status" aria-live="polite"></div>
+
+                    <button type="submit" id="txSave" class="save-button" >
+                        Simpan Transaksi
+                    </button>
+                </form>
+
+                <details class="category-settings">
+                    <summary>Atur kategori</summary>
+                    <label for="catLifestyle">Nama kategori Lifestyle</label>
+                    <input id="catLifestyle" maxlength="50">
+                    <button type="button" data-save-category="catLifestyle">Simpan nama</button>
+                    <label for="catCustom">Kategori custom (satu)</label>
+                    <input id="catCustom" maxlength="50" placeholder="Contoh: Pendidikan">
+                    <button type="button" data-save-category="catCustom">Simpan kategori custom</button>
+                    <p id="catMessage" role="status"></p>
+                </details>
+            </section>
+
+            
+
+        </section>
+
+        <footer class="page-footer">
+            <span>YourCost</span>
+        </footer>
+    </main>
+
+    </body>
+</html>

@@ -1,0 +1,8 @@
+const { supabase } = await import("../Assets/function/config.js");
+const { data, error } = await supabase.auth.getSession();
+
+if (error) {
+    console.error(error);
+} else {
+    console.log("ACCESS TOKEN:", data.session?.access_token ?? "Belum login");
+}

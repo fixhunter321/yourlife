@@ -1,0 +1,138 @@
+.yc-dialog {
+    width: min(680px, calc(100% - 28px));
+    max-height: 88vh;
+    overflow: auto;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 24px;
+    padding: 24px;
+    background: rgba(255,255,255,.94);
+    color: #191970;
+    box-shadow: 0 18px 55px rgba(0,0,80,.22);
+}
+
+.yc-dialog::backdrop {
+    background: rgba(10,20,65,.45);
+    backdrop-filter: blur(5px);
+}
+
+.yc-dialog form {
+    display: grid;
+    gap: 14px;
+}
+
+.tx-close {
+    justify-self: end;
+    border: 0;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+    color: #0000cd;
+}
+
+.tx-mode-picker {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.tx-mode-picker button,
+#txAddItem,
+#txAnalyzeReceipt,
+.tx-back,
+.yc-actions button {
+    min-height: 46px;
+    border: 1px solid rgba(0,0,205,.25);
+    border-radius: 16px;
+    padding: 10px 16px;
+    background: rgba(176,224,230,.42);
+    color: #191970;
+    font: inherit;
+    cursor: pointer;
+}
+
+.yc-field {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.yc-field input,
+.tx-item-row input,
+.tx-item-row select {
+    width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    border: 1px solid rgba(0,0,205,.25);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font: inherit;
+    color: #191970;
+    background: white;
+}
+
+.tx-item-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr auto;
+    align-items: end;
+    gap: 8px;
+    margin: 12px 0;
+    border: 1px solid rgba(0,0,205,.16);
+    border-radius: 16px;
+    padding: 12px;
+}
+
+.tx-item-row button {
+    min-height: 42px;
+    border: 0;
+    border-radius: 12px;
+    padding: 8px;
+    background: #ffe4c4;
+    color: #191970;
+    cursor: pointer;
+}
+
+.yc-receipt-preview {
+    max-width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 14px;
+}
+
+.yc-error {
+    color: #b00020;
+    min-height: 1.2em;
+}
+
+.yc-hint {
+    color: #444;
+}
+
+.yc-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.tx-total {
+    font-weight: 700;
+    color: #191970;
+    text-align: right;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 560px) {
+    .tx-item-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tx-item-row label:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .tx-mode-picker {
+        grid-template-columns: 1fr;
+    }
+}

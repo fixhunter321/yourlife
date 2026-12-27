@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <title>YourLife</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="YourLife — Aplikasi pencatatan keuangan dan produktivitas harian.">
+        <meta name="theme-color" content="#000000">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="apple-mobile-web-app-title" content="YourLife">
+
+        <link rel="manifest" href="/manifest.webmanifest">
+        <link rel="icon" type="image/png" sizes="192x192" href="/frontEnd/Assets/image/yourlife.jpeg">
+        <link rel="apple-touch-icon" href="/frontEnd/Assets/image/icon-192.png">
+        <link href="/frontEnd/Assets/styleCSS/index.css" rel="stylesheet">
+
+        <script type="module" src="/frontEnd/Assets/function/index.js"></script>
+    </head>
+
+    <body>
+    <div class="box1">
+        <div class="title">Welcome To</div>
+        <div class="brand">Your<span class="cr">Life</span></div>
+    </div>
+    <div class="box2">
+        <div class="loginBox">
+<form id="loginForm" class="loginBox1">
+    <input
+        type="email"
+        id="email"
+        class="inputEmail"
+        placeholder="Your Email"
+        required
+    >
+
+    <input
+        type="password"
+        id="password"
+        class="password"
+        placeholder="Password"
+        required
+    >
+
+    <button type="submit" class="loginBTN">
+        Login
+    </button>
+
+    <p id="loginMessage"></p>
+</form>
+            <h2>or</h2>
+          <button
+        type="button"
+        class="google"
+        id="googleLoginBtn"
+>
+    <img
+        src="/frontEnd/Assets/image/icons8-google-48.png"
+        class="googleIMG"
+        alt="Google"
+    >
+    continue with Google
+</button>
+            <a class="createNew" href="/frontEnd/pages/register.html">Create new account</a>
+        </div>
+    </div>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("/sw.js").catch(err => {
+                    console.error("SW gagal didaftarkan:", err);
+                });
+            });
+        }
+    </script>
+    </body>
+</html>
